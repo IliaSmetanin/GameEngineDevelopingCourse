@@ -30,6 +30,9 @@ namespace GameEngine::Render
 
 	RenderThread::~RenderThread()
 	{
+		m_Destroy.exchange(true);
+		m_Thread.reset();
+
 		delete m_RenderEngine;
 	}
 
@@ -45,6 +48,11 @@ namespace GameEngine::Render
 		while (true)
 		{
 			std::lock_guard<std::mutex> lock(frameMutex[m_CurrRenderFrame]);
+
+			if (m_Destroy)
+			{
+				break;
+			}
 
 			ProcessCommands();
 

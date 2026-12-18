@@ -40,6 +40,7 @@ namespace GameEngine
 			static bool UpdateInput(Core::PackedVariables& arguments);
 			static void NewFrame();
 			static void Render(ImDrawData* drawData);
+			static void ResetRenderBackend();
 		};
 	}
 }

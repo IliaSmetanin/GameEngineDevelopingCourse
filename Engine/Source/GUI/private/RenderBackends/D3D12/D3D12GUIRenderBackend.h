@@ -21,6 +21,7 @@ namespace GameEngine
 			static void Init(Render::HAL::RHIContext::Ptr rhiContext);
 			static void Render(ImDrawData* drawData);
 			static void NewFrame();
+			static void ResetContext();
 		};
 	}
 }
