@@ -55,4 +55,9 @@ namespace GameEngine::GUI
 	{
 		ImGui_ImplDX12_RenderDrawData(drawData, (ID3D12GraphicsCommandList*)g_RHIContext->GetCommandList()->GetNativeObject());
 	}
+
+	void D3D12RenderBackend::ResetContext()
+	{
+		g_RHIContext.reset();
+	}
 }

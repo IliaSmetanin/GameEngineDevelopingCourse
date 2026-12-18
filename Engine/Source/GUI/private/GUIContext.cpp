@@ -77,4 +77,9 @@ namespace GameEngine::GUI
 
 		m_DrawData.push(renderData);
 	}
+
+	void GUIContext::ResetRenderBackend()
+	{
+		GUIContextPlatform::ResetRenderBackend();
+	}
 }
