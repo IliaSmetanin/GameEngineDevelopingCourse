@@ -25,12 +25,13 @@ namespace GameEngine::Render
 		frameMutex[m_CurMainFrame].lock();
 
 		m_Thread = std::make_unique<std::jthread>(RunThisThread, this);
-		m_Thread->detach();
+		//m_Thread->detach();
 	}
 
 	RenderThread::~RenderThread()
 	{
 		m_Destroy.exchange(true);
+		frameMutex[m_CurMainFrame].unlock();
 		m_Thread.reset();
 
 		delete m_RenderEngine;
