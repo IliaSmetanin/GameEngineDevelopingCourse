@@ -32,7 +32,6 @@ namespace GameEngine::Render
 	{
 		frameMutex[m_CurMainFrame].unlock();
 		m_Destroy = true;
-		m_Thread.reset();
 
 		m_RenderThreadHasFinished.acquire();
 
