@@ -55,7 +55,7 @@ namespace GameEngine::Render
 		std::mutex frameMutex[RenderCore::g_FrameBufferCount];
 		std::binary_semaphore m_RenderEngineIsReady{ 0 };
 		std::binary_semaphore m_RenderThreadHasFinished{ 0 };
-		std::atomic<bool> m_Destroy{ false };
+		bool m_Destroy{ false };
 
 		RenderEngine* m_RenderEngine = nullptr;
 
