@@ -25,7 +25,7 @@ namespace GameEngine::Render
 		frameMutex[m_CurMainFrame].lock();
 
 		m_Thread = std::make_unique<std::jthread>(RunThisThread, this);
-		//m_Thread->detach();
+		m_Thread->detach();
 	}
 
 	RenderThread::~RenderThread()
@@ -33,6 +33,8 @@ namespace GameEngine::Render
 		m_Destroy.exchange(true);
 		frameMutex[m_CurMainFrame].unlock();
 		m_Thread.reset();
+
+		m_RenderThreadIsReady.acquire();
 
 		delete m_RenderEngine;
 	}
@@ -63,6 +65,8 @@ namespace GameEngine::Render
 
 			OnEndFrame();
 		}
+
+		m_RenderThreadIsReady.release();
 	}
 
 	bool RenderThread::IsRenderThread()
