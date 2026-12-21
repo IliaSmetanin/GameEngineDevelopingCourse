@@ -48,14 +48,9 @@ namespace GameEngine::Render
 
 		m_RenderEngineIsReady.release();
 
-		while (true)
+		while (!m_Destroy)
 		{
 			std::lock_guard<std::mutex> lock(frameMutex[m_CurrRenderFrame]);
-
-			if (m_Destroy)
-			{
-				break;
-			}
 
 			ProcessCommands();
 
