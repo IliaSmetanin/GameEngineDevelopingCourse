@@ -74,5 +74,10 @@ namespace GameEngine
 				break;
 			}
 		}
+
+		void GUIContextPlatform::ResetRenderBackend()
+		{
+			D3D12RenderBackend::ResetContext();
+		}
 	}
 }

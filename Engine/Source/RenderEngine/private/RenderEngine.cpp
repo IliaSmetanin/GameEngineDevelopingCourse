@@ -123,6 +123,11 @@ namespace GameEngine::Render
 		m_rhi->GetFence()->Sync(m_rhi->GetCommandQueue());
 	}
 
+	RenderEngine::~RenderEngine()
+	{
+		GUI::GUIContext::GetInstance()->ResetRenderBackend();
+	}
+
 	void RenderEngine::Update(size_t frame)
 	{
 		m_rhi->GetCommandList()->GetAllocator()->Reset();

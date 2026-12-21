@@ -37,6 +37,8 @@ namespace GameEngine
 			// Is called when we generated the UI and ready to render it
 			void Draw();
 
+			void ResetRenderBackend();
+
 			ImGuiContext* GetImGuiContext();
 
 		private:

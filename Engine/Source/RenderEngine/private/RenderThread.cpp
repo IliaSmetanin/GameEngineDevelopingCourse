@@ -30,6 +30,12 @@ namespace GameEngine::Render
 
 	RenderThread::~RenderThread()
 	{
+		frameMutex[m_CurMainFrame].unlock();
+		m_Destroy = true;
+		m_Thread.reset();
+
+		m_RenderThreadHasFinished.acquire();
+
 		delete m_RenderEngine;
 	}
 
@@ -42,7 +48,7 @@ namespace GameEngine::Render
 
 		m_RenderEngineIsReady.release();
 
-		while (true)
+		while (!m_Destroy)
 		{
 			std::lock_guard<std::mutex> lock(frameMutex[m_CurrRenderFrame]);
 
@@ -54,6 +60,8 @@ namespace GameEngine::Render
 
 			OnEndFrame();
 		}
+
+		m_RenderThreadHasFinished.release();
 	}
 
 	bool RenderThread::IsRenderThread()
