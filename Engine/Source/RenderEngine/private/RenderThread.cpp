@@ -34,7 +34,7 @@ namespace GameEngine::Render
 		frameMutex[m_CurMainFrame].unlock();
 		m_Thread.reset();
 
-		m_RenderThreadIsReady.acquire();
+		m_RenderThreadHasFinished.acquire();
 
 		delete m_RenderEngine;
 	}
@@ -66,7 +66,7 @@ namespace GameEngine::Render
 			OnEndFrame();
 		}
 
-		m_RenderThreadIsReady.release();
+		m_RenderThreadHasFinished.release();
 	}
 
 	bool RenderThread::IsRenderThread()
